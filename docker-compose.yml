@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    container_name: registration
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - PORT=4008
+    ports:
+      - "4008:4008"   # Map server port 3000 → container port 3000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "http=require('http');http.get('http://localhost:'+process.env.PORT, r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1));"]
+      interval: 10s
+      timeout: 3s
+      retries: 15
